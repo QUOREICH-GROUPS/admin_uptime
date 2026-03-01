@@ -1,0 +1,32 @@
+<!-- components/navbar.html -->
+<div class="navbar-inner">
+  <div class="nav-left">
+    <button class="burger" id="btn-burger" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <div class="page-title" id="nav-title" aria-live="polite">Dashboard</div>
+  </div>
+
+  <div class="nav-center">
+    <div class="search">
+      <span class="hint">🔎</span>
+      <input
+        id="global-search"
+        aria-label="Global search"
+        placeholder="Search garage, client, job, code…" data-i18n-placeholder="nav.search_placeholder" data-i18n-aria-label="nav.search_aria"
+      />
+      <span class="hint">Ctrl K</span>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <label class="visually-hidden" for="lang-switch" data-i18n="nav.lang">Language</label>
+    <select id="lang-switch" class="nav-btn" aria-label="Language selector">
+      <option value="fr">FR</option>
+      <option value="en">EN</option>
+    </select>
+    <div class="badge-live"><span class="dot"></span> <span data-i18n="nav.live">LIVE</span></div>
+    <button class="nav-btn primary" id="btn-quick-job" type="button" data-i18n="nav.quick_job">+ Job</button>
+    <button class="nav-btn" id="btn-quick-account" type="button" data-i18n="nav.quick_account">+ Account</button>
+    <button class="nav-icon" type="button" aria-label="Open notifications">🔔</button>
+    <button class="nav-icon" type="button" aria-label="Open profile menu">👤</button>
+  </div>
+</div>

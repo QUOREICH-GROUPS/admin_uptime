@@ -1,0 +1,157 @@
+<section class="page jc-page">
+  <div class="grid cols-2 jc-grid">
+
+    <!-- LEFT: CREATE -->
+    <div class="card jc-card">
+      <div class="jc-head">
+        <div class="jc-live">
+          <span class="jc-dot"></span>
+          <span>LIVE • Job creation</span>
+        </div>
+
+        <div class="jc-title-row">
+          <h2 class="jc-title">Create a job</h2>
+          <span class="pill ok">Live</span>
+        </div>
+
+        <p class="muted jc-sub">
+          Create a roadside assistance request. Later: auto-assignment + payment.
+        </p>
+      </div>
+
+      <div class="jc-form">
+        <div class="jc-row">
+          <div class="jc-field" style="grid-column: 1 / -1;">
+            <label for="job-customer">Customer company</label>
+            <input class="jc-input" id="job-customer" placeholder="e.g., par Amazon fleet" />
+          </div>
+        </div>
+
+        <div class="jc-row">
+          <div class="jc-field">
+            <label for="job-service">Service</label>
+            <select class="jc-input" id="job-service">
+              <option>Tow Service</option>
+              <option>Tire Change</option>
+              <option>Battery Jump Start</option>
+              <option>Lockout Service</option>
+              <option>Fuel Delivery</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="jc-field">
+            <label for="job-priority">Priority</label>
+            <select class="jc-input" id="job-priority">
+              <option value="normal">Normal</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="jc-row">
+          <div class="jc-field" style="grid-column: 1 / -1;">
+            <label for="job-pickup">Pickup (address)</label>
+            <input class="jc-input" id="job-pickup" placeholder="e.g., Georgestown" />
+          </div>
+        </div>
+
+        <div class="jc-row">
+          <div class="jc-field">
+            <label for="job-pickup-lat">Pickup latitude</label>
+            <input class="jc-input" id="job-pickup-lat" placeholder="Ex: 12.3642" />
+          </div>
+          <div class="jc-field">
+            <label for="job-pickup-lng">Pickup longitude</label>
+            <input class="jc-input" id="job-pickup-lng" placeholder="Ex: -1.5251" />
+          </div>
+        </div>
+
+        <div class="jc-row">
+          <div class="jc-field" style="grid-column: 1 / -1;">
+            <label for="job-dest">Destination (optional)</label>
+            <input class="jc-input" id="job-dest" placeholder="e.g., Downtown Garage" />
+          </div>
+        </div>
+
+        <div class="jc-row">
+          <div class="jc-field" style="grid-column: 1 / -1;">
+            <label for="job-note">Note</label>
+            <textarea
+              class="jc-input jc-textarea"
+              id="job-note"
+              placeholder="e.g., vehicle stuck, won’t start…"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="jc-actions">
+          <button class="btn primary" id="btn-create-job">Create job</button>
+          <button class="btn ghost" id="btn-clear-job">Clear</button>
+        </div>
+
+        <div class="jc-foot">
+          <span class="jc-chip"><span class="jc-chip-dot"></span> Estimated SLA: 15–25 min</span>
+          <span class="jc-chip">Auto-assignment: coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: PREVIEW -->
+    <div class="card jc-card">
+      <div class="jc-head">
+        <div class="jc-title-row" style="margin-top:0;">
+          <h3 style="margin:0;">Preview</h3>
+          <span class="pill soft">Live</span>
+        </div>
+        <div class="muted">Instant summary.</div>
+      </div>
+
+      <div class="jc-preview card">
+        <div class="jc-prev-top">
+          <div class="jc-prev-title">
+            <b id="pv-service">Tow Service</b>
+            <span class="muted" id="pv-customer">Customer: —</span>
+          </div>
+          <span class="jc-status" id="pv-badge">Pending</span>
+        </div>
+
+        <div class="jc-prev-grid">
+          <div class="jc-kv">
+            <span>Pickup</span>
+            <b id="pv-pickup">—</b>
+          </div>
+          <div class="jc-kv">
+            <span>Destination</span>
+            <b id="pv-dest">—</b>
+          </div>
+          <div class="jc-kv">
+            <span>Priority</span>
+            <b id="pv-priority">Normal</b>
+          </div>
+          <div class="jc-kv">
+            <span>Code</span>
+            <b id="pv-code">JOB-—</b>
+          </div>
+        </div>
+
+        <div class="jc-note-line">
+          <span class="muted">Note</span>
+          <div class="jc-note-box" id="pv-note">—</div>
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div class="jc-tip">
+        <div class="jc-tip-ico">💡</div>
+        <div class="jc-tip-txt">
+          <b>Tip</b>
+          <div class="muted">After creating it, you can track the job in “Jobs in progress”.</div>
+        </div>
+        <button class="btn ghost btn-mini" data-go="#/job-follow">Open</button>
+      </div>
+    </div>
+
+  </div>
+</section>

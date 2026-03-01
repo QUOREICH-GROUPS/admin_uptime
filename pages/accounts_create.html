@@ -1,0 +1,163 @@
+<section class="page acc-page">
+  <div class="grid cols-2 acc-grid">
+
+    <!-- LEFT: FORM -->
+    <div class="card acc-card">
+      <div class="acc-head">
+        <div class="acc-live">
+          <span class="acc-dot"></span>
+          <span>LIVE • Creation</span>
+        </div>
+
+        <div class="acc-title-row">
+          <h2 class="acc-title">Create an account</h2>
+          <span class="pill ok">Live</span>
+        </div>
+
+        <p class="muted acc-sub">
+          Profile <b>Garage (SP)</b> or <b>Customer (Company)</b>, with generation of a linked code.
+        </p>
+      </div>
+
+      <div class="acc-form">
+        <div class="acc-row">
+          <div class="acc-field">
+            <label for="acc-type">Account type</label>
+            <select id="acc-type" class="acc-input">
+              <option value="sp">Garage / SP</option>
+              <option value="customer">Customer (Company)</option>
+              <option value="fleet_manager">Fleet manager</option>
+            </select>
+          </div>
+
+          <div class="acc-field">
+            <label for="acc-zone">Area / City</label>
+            <input id="acc-zone" class="acc-input" placeholder=" e.g. Austin" />
+          </div>
+        </div>
+
+        <div class="acc-row">
+          <div class="acc-field" style="grid-column: 1 / -1;">
+            <label for="acc-name">Name (Garage or Company)</label>
+            <input id="acc-name" class="acc-input" placeholder="e.g. TD Automative" />
+          </div>
+        </div>
+
+        <div class="acc-row">
+          <div class="acc-field">
+            <label for="acc-phone">Phone</label>
+            <input id="acc-phone" class="acc-input" placeholder="e.g. 512 345 6789" />
+          </div>
+
+          <div class="acc-field">
+            <label for="acc-email">Email (optional)</label>
+            <input id="acc-email" class="acc-input" placeholder="e.g. contact@..." />
+          </div>
+        </div>
+
+        <div class="acc-actions">
+          <button class="btn primary" id="btn-generate-code">Generate code + create</button>
+          <button class="btn ghost" id="btn-reset">Reset</button>
+        </div>
+
+        <div class="acc-code card" id="generated-wrap" hidden>
+          <div class="acc-code-left">
+            <div class="muted" style="font-weight:1000;">Generated code</div>
+            <div class="acc-code-value" id="generated-code">UP-000000</div>
+            <div class="muted">Used for mobile login (customer / SP).</div>
+          </div>
+          <button class="btn" id="btn-copy-code">Copy</button>
+        </div>
+
+        <div class="acc-code card" id="onb-wrap" hidden>
+          <div class="acc-code-left" style="width:100%;">
+            <div class="muted" style="font-weight:1000;">Onboarding data</div>
+            <div class="muted" id="onb-meta">No onboarding attached.</div>
+
+            <div id="onb-sp" hidden style="margin-top:10px; display:grid; gap:8px;">
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px;">
+                <input id="sp-tech-name" class="acc-input" placeholder="Technician name" />
+                <input id="sp-tech-phone" class="acc-input" placeholder="Phone" />
+                <input id="sp-tech-skills" class="acc-input" placeholder="Skills (comma)" />
+                <button class="btn" id="btn-add-tech">Add tech</button>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:8px;">
+                <input id="sp-pricing-service" class="acc-input" placeholder="Service id (ex: tow_service)" />
+                <input id="sp-pricing-price" class="acc-input" placeholder="Price" />
+                <button class="btn" id="btn-add-pricing">Add pricing</button>
+              </div>
+            </div>
+
+            <div id="onb-fleet" hidden style="margin-top:10px; display:grid; gap:8px;">
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px;">
+                <input id="fm-vehicle-label" class="acc-input" placeholder="Vehicle label" />
+                <input id="fm-vehicle-plate" class="acc-input" placeholder="Plate" />
+                <input id="fm-vehicle-type" class="acc-input" placeholder="Type" />
+                <button class="btn" id="btn-add-vehicle">Add vehicle</button>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px;">
+                <input id="fm-driver-name" class="acc-input" placeholder="Driver full name" />
+                <input id="fm-driver-phone" class="acc-input" placeholder="Phone" />
+                <input id="fm-driver-license" class="acc-input" placeholder="License no" />
+                <button class="btn" id="btn-add-driver">Add driver</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button class="btn primary" id="btn-submit-onboarding">Submit onboarding</button>
+            </div>
+            <div id="onb-feedback" class="muted" style="margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: RECENTS -->
+    <div class="card acc-card">
+      <div class="acc-head">
+        <div class="acc-title-row">
+          <h3 style="margin:0;">Recent accounts</h3>
+          <span class="pill soft">Recent</span>
+        </div>
+        <div class="muted">Latest creations (examples).</div>
+      </div>
+
+      <div class="acc-table-wrap">
+        <table class="table acc-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Name</th>
+              <th>Code</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="accounts-recent">
+            <tr>
+              <td><span class="acc-type">SP</span></td>
+              <td><b>Faso Pro Garage</b></td>
+              <td><span class="acc-code-chip">SP-493812</span></td>
+              <td><span class="pill ok">Active</span></td>
+            </tr>
+            <tr>
+              <td><span class="acc-type">Customer</span></td>
+              <td><b>Amazon fleet</b></td>
+              <td><span class="acc-code-chip">CL-120991</span></td>
+              <td><span class="pill ok">Active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="acc-note">
+        <span class="acc-note-dot"></span>
+        <div>
+          <b>Tip</b>
+          <div class="muted">This screen currently updates the current admin profile. Multi-user account provisioning requires a secured backend admin endpoint.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

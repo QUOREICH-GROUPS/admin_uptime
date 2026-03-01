@@ -1,0 +1,85 @@
+<section class="page lg-page">
+  <div class="grid cols-2 lg-grid">
+
+    <div class="card lg-card">
+      <div class="lg-head">
+        <div class="lg-live">
+          <span class="lg-dot"></span>
+          <span>LIVE • Admin</span>
+        </div>
+
+        <div class="lg-title-row">
+          <h2 class="lg-title" data-i18n="login.title">Admin Login</h2>
+          <span class="pill ok">Supabase</span>
+        </div>
+
+        <p class="muted lg-sub" data-i18n="login.subtitle">Connexion via Supabase Auth (email/mot de passe).</p>
+      </div>
+
+      <div class="lg-form">
+        <div class="lg-field">
+          <label for="lg-email" data-i18n="login.email">Email</label>
+          <input class="lg-input" id="lg-email" placeholder="admin@uptime…" />
+        </div>
+
+        <div class="lg-field">
+          <label for="lg-pass" data-i18n="login.password">Password</label>
+          <div class="lg-pass">
+            <input class="lg-input" id="lg-pass" type="password" placeholder="••••••••" />
+            <button class="lg-eye" id="lg-toggle" type="button" title="Show/Hide" aria-label="Show or hide password">👁️</button>
+          </div>
+        </div>
+
+        <div class="lg-row">
+          <label class="lg-check" for="lg-remember">
+            <input type="checkbox" id="lg-remember" />
+            <span data-i18n="login.remember">Stay signed in</span>
+          </label>
+          <button class="lg-link" type="button" data-i18n="login.forgot">Forgot password</button>
+        </div>
+
+        <div class="lg-actions">
+          <button class="btn primary" id="btn-login" data-i18n="login.signin">Sign in</button>
+          <button class="btn ghost" id="btn-demo" data-i18n="login.fill_demo">Fill demo</button>
+        </div>
+
+        <div class="lg-foot">
+          <span class="lg-chip"><span class="lg-chip-dot"></span> Session: Supabase JWT</span>
+          <span class="lg-chip">Access: Authenticated user</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card lg-card">
+      <div class="lg-head">
+        <div class="lg-title-row" style="margin-top:0;">
+          <h3 style="margin:0;">UPTIME Admin</h3>
+          <span class="pill ok">Online</span>
+        </div>
+        <div class="muted">Real-time map • Accounts • Jobs</div>
+      </div>
+
+      <div class="lg-preview">
+        <div class="lg-preview-top">
+          <span class="lg-pill"><span class="lg-dot"></span> LIVE</span>
+          <span class="lg-pill soft">Heatmap</span>
+          <span class="lg-pill soft">Jobs</span>
+        </div>
+
+        <div class="lg-preview-center">
+          <div class="lg-bubble">
+            <div style="font-weight:1200;">Preview</div>
+            <div class="muted" style="margin-top:4px;">Map + stats</div>
+          </div>
+        </div>
+
+        <div class="lg-preview-bottom">
+          <button class="btn ghost btn-mini">📍 Center</button>
+          <button class="btn ghost btn-mini">🧭 Route</button>
+          <button class="btn primary btn-mini">📞 Support</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

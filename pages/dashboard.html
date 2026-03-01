@@ -1,0 +1,216 @@
+<!-- pages/dashboard.html -->
+<section class="page dash">
+  <!-- HERO -->
+  <div class="dash-hero card">
+    <div class="dash-hero-left">
+      <div class="dash-eyebrow">
+        <span class="dot-live"></span>
+        <span>LIVE • Ops</span>
+      </div>
+
+      <h2 class="dash-title">Dashboard</h2>
+      <p class="dash-sub">
+        Summary view: activity, active service providers, jobs, and alerts.
+      </p>
+
+      <div class="dash-hero-actions">
+        <button class="btn primary" data-go="#/job-create">+ Create a job</button>
+        <button class="btn ghost" data-go="#/map">View map</button>
+        <button class="btn ghost" data-go="#/job-follow">Track job</button>
+      </div>
+    </div>
+
+    <div class="dash-hero-right">
+      <div class="hero-stat">
+        <div class="hero-stat-top">
+          <span class="hero-stat-label">Availability</span>
+          <span class="hero-stat-pill">Stable</span>
+        </div>
+
+        <div class="hero-stat-value">
+          <span>99</span><span class="hero-stat-unit">%</span>
+        </div>
+
+        <div class="spark">
+          <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
+            <path class="spark-line"
+              d="M0,28 L12,26 L24,27 L36,20 L48,22 L60,16 L72,18 L84,12 L96,14 L108,10 L120,12" />
+          </svg>
+        </div>
+
+        <div class="hero-stat-foot">
+          <span class="muted">Last 24h</span>
+          <span class="muted">— live data</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:12px"></div>
+
+  <!-- KPI GRID -->
+  <div class="grid cols-4 dash-kpis">
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <div class="kpi-ico">🧰</div>
+        <div class="kpi-meta">
+          <div class="kpi-label">Active garages</div>
+          <div class="kpi-hint">In the monitored area</div>
+        </div>
+        <div class="kpi-badge kpi-badge-live">LIVE</div>
+      </div>
+      <div class="kpi-value" id="kpi-sp-active">12</div>
+      <div class="kpi-foot">
+        <div class="kpi-chip">+2 in the last hour</div>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <div class="kpi-ico">📍</div>
+        <div class="kpi-meta">
+          <div class="kpi-label">Jobs in progress</div>
+          <div class="kpi-hint">Assigned and active</div>
+        </div>
+        <div class="kpi-badge">Tracking</div>
+      </div>
+      <div class="kpi-value" id="kpi-jobs-live">3</div>
+      <div class="kpi-foot">
+        <div class="kpi-chip">Avg time: 18 min</div>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <div class="kpi-ico">🏢</div>
+        <div class="kpi-meta">
+          <div class="kpi-label">Customers (companies)</div>
+          <div class="kpi-hint">Registered fleets</div>
+        </div>
+        <div class="kpi-badge">Total</div>
+      </div>
+      <div class="kpi-value" id="kpi-customers">24</div>
+      <div class="kpi-foot">
+        <div class="kpi-chip">+1 this week</div>
+      </div>
+    </div>
+
+    <div class="kpi-card kpi-alert">
+      <div class="kpi-head">
+        <div class="kpi-ico">⚠️</div>
+        <div class="kpi-meta">
+          <div class="kpi-label">Alerts</div>
+          <div class="kpi-hint">Expired docs / incidents</div>
+        </div>
+        <div class="kpi-badge kpi-badge-alert">Needs review</div>
+      </div>
+      <div class="kpi-value" id="kpi-alerts">2</div>
+      <div class="kpi-foot">
+        <div class="kpi-chip">Action required</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:12px"></div>
+
+  <!-- CONTENT GRID -->
+  <div class="grid cols-2 dash-grid">
+    <!-- Activity -->
+    <div class="card dash-panel">
+      <div class="panel-head">
+        <h3>Recent activity</h3>
+        <button class="btn ghost btn-mini" data-go="#/job-follow">View all</button>
+      </div>
+
+      <div class="timeline" id="recent-activity">
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-main">
+            <div class="t-row">
+              <b>09:12</b>
+              <span class="t-pill ok">OK</span>
+            </div>
+            <div class="t-text">New job approved</div>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-main">
+            <div class="t-row">
+              <b>09:05</b>
+              <span class="t-pill">Done</span>
+            </div>
+            <div class="t-text">Service provider account created</div>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot t-dot-alert"></div>
+          <div class="t-main">
+            <div class="t-row">
+              <b>08:48</b>
+              <span class="t-pill alert">Cancel</span>
+            </div>
+            <div class="t-text">Job cancelled</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card dash-panel">
+      <div class="panel-head">
+        <h3>Quick actions</h3>
+        <div class="panel-chip">
+          <span class="panel-dot"></span>
+          <span>Ready</span>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick" data-go="#/job-create">
+          <div class="quick-ico">➕</div>
+          <div class="quick-txt">
+            <b>Create a job</b>
+            <span>New request</span>
+          </div>
+        </button>
+
+        <button class="quick" data-go="#/accounts-create">
+          <div class="quick-ico">👤</div>
+          <div class="quick-txt">
+            <b>Create an account</b>
+            <span>Customer or provider</span>
+          </div>
+        </button>
+
+        <button class="quick" data-go="#/map">
+          <div class="quick-ico">🗺️</div>
+          <div class="quick-txt">
+            <b>View map</b>
+            <span>Live tracking</span>
+          </div>
+        </button>
+
+        <button class="quick" data-go="#/job-follow">
+          <div class="quick-ico">📍</div>
+          <div class="quick-txt">
+            <b>Track job</b>
+            <span>Status & progress</span>
+          </div>
+        </button>
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div class="note">
+        <div class="note-ico">⚙️</div>
+        <div class="note-txt">
+          <b>Mode</b>
+          <div class="muted">Later: zones, filters, service types, etc.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+<section class="card" style="padding:16px;">
+  <h2 style="margin:0 0 6px 0;">Onboarding Review Queue</h2>
+  <p class="muted" style="margin:0 0 14px 0;">Review and validate Service Provider / Fleet Manager onboarding dossiers.</p>
+
+  <div class="grid cols-3" style="margin-bottom:12px;">
+    <div class="field">
+      <label for="obr-status">Status</label>
+      <select id="obr-status">
+        <option value="">All</option>
+        <option value="draft">Draft</option>
+        <option value="pending_review" selected>Pending review</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="obr-type">Account type</label>
+      <select id="obr-type">
+        <option value="">All</option>
+        <option value="sp">Service Provider</option>
+        <option value="fleet_manager">Fleet Manager</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="obr-q">Search</label>
+      <input id="obr-q" type="text" placeholder="Company / email / code" />
+    </div>
+  </div>
+
+  <div style="display:flex; gap:8px; margin-bottom:14px;">
+    <button id="obr-refresh" class="btn">Refresh</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="modern-table">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Code</th>
+          <th>Created</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="obr-rows">
+        <tr><td colspan="6" class="muted">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" style="padding:16px; margin-top:12px;">
+  <h3 style="margin:0 0 8px 0;">Selected Dossier</h3>
+  <div id="obr-detail" class="muted">Select a dossier from the list.</div>
+  <div style="display:flex; gap:8px; margin-top:12px;">
+    <button id="obr-approve" class="btn primary" disabled>Approve</button>
+    <button id="obr-reject" class="btn" disabled>Reject</button>
+  </div>
+</section>

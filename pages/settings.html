@@ -1,0 +1,42 @@
+<section class="page">
+  <div class="card">
+    <h3>Settings</h3>
+    <div class="muted">Settings: zones, assignment rules, admin roles, etc.</div>
+
+    <div style="height:12px"></div>
+
+    <div class="grid cols-2">
+      <div class="card" style="box-shadow:none; background:var(--bg);">
+        <h3 style="margin:0 0 8px 0;">Zones</h3>
+        <div class="muted">Ouaga North, Ouaga East, Ouaga Central…</div>
+      </div>
+
+      <div class="card" style="box-shadow:none; background:var(--bg);">
+        <h3 style="margin:0 0 8px 0;">Rules</h3>
+        <div class="muted">Garage display radius, auto-assign, timeout…</div>
+      </div>
+    </div>
+  </div>
+
+
+    <div style="height:12px"></div>
+
+    <div class="card privacy-session-card">
+      <h3 style="margin-top:0;" data-i18n="privacy.title">Privacy & Session</h3>
+      <div class="muted">This admin UI uses authenticated session tokens from Supabase and stores language preference locally.</div>
+      <ul class="privacy-list">
+        <li>Session: managed by Supabase Auth (JWT, refresh handled by SDK).</li>
+        <li>Local storage: language preference and local config values for development.</li>
+        <li>Operational logs: client-side error events can be captured for reliability.</li>
+      </ul>
+      <div class="privacy-actions">
+        <button class="btn ghost btn-mini" id="btn-open-privacy" type="button" data-i18n="privacy.button">View privacy notice</button>
+      </div>
+      <div id="privacy-panel" class="privacy-panel" hidden>
+        <p class="muted" style="margin-top:0;">Purpose: operate service requests and support operations users.</p>
+        <p class="muted">Retention: event/error logs should follow your internal policy (recommended limited retention).</p>
+        <p class="muted">Access: only authenticated users under RLS policies can access protected data.</p>
+      </div>
+    </div>
+
+</section>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UPTIME Admin</title>
+
+  <!-- ✅ Police pro: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#app-content">Skip to main content</a>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
+
+    <!-- Main -->
+    <div class="main">
+      <!-- Navbar -->
+      <header class="navbar" id="navbar" role="banner"></header>
+
+      <!-- Content -->
+      <main class="content" id="app-content" tabindex="-1" role="main" aria-live="polite">
+        <div class="page-loading">
+          <div class="spinner"></div>
+          <div>Loading…</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-wrap" id="toast-wrap" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
